@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 const connectDB = require("./config/db");
+const { swaggerUi, specs } = require("./swagger");
 
 // Import routes
 const authRoutes = require("./routes/authRoutes");
@@ -13,6 +14,9 @@ app.use(express.json());
 
 // Connect database
 connectDB();
+
+// Swagger documentation
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs));
 
 // Use routes
 app.use("/api/auth", authRoutes);
